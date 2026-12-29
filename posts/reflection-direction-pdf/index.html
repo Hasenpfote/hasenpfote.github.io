@@ -441,9 +441,9 @@ p_{o}(\boldsymbol{o})
 </ol>
 <p>どちらの段階でも，写像で変数を移しても確率は変わらないことを利用する（測度論でいう押し出し測度（pushforward measure））．</p>
 <p><span class="math display">\[
-p_{uv}(u,v)dudv
-=p_{h}(\boldsymbol{h})d\omega_{h}
-=p_{o}(\boldsymbol{o})d\omega_{o}
+p_{uv}(u,v)\,dudv
+=p_{h}(\boldsymbol{h})\,d\omega_{h}
+=p_{o}(\boldsymbol{o})\,d\omega_{o}
 \]</span></p>
 </section>
 <section id="記号" class="level2" data-number="2">
@@ -471,7 +471,7 @@ J_{f^{-1}_{1}}
 =\frac{\partial(u,v)}{\partial(\theta_{h},\phi_{h})}
 ,\quad
 dudv
-=\left|\det{J_{f^{-1}_{1}}}\right|d\theta_{h}d\phi_{h}
+=\left|\det{J_{f^{-1}_{1}}}\right|\,d\theta_{h}d\phi_{h}
 \]</span></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -479,7 +479,7 @@ dudv
 <figcaption>Fig. 1. n を基準軸とする座標系</figcaption>
 </figure>
 </div>
-<p>上の式と立体角測度 <span class="math inline">\(d\omega_{h}=\sin{\theta_{h}}d\theta_{h}d\phi_{h}\)</span> を <span class="math inline">\(p_{uv}(u,v)dudv=p_{h}(\boldsymbol{h})d\omega_{h}\)</span> に代入すると，</p>
+<p>上の式と立体角測度 <span class="math inline">\(d\omega_{h}=\sin{\theta_{h}}\,d\theta_{h}d\phi_{h}\)</span> を <span class="math inline">\(p_{uv}(u,v)\,dudv=p_{h}(\boldsymbol{h})\,d\omega_{h}\)</span> に代入すると，</p>
 <p><span class="math display">\[
 p_{h}(\boldsymbol{h})
 =p_{uv}(u(\theta_{h},\phi_{h}),v(\theta_{h},\phi_{h}))\frac{\left|\det{J_{f^{-1}_{1}}}\right|}{\sin{\theta_{h}}}
@@ -538,9 +538,9 @@ J_{f^{-1}_{2}}
 =\frac{1}{2}
 ,\quad
 d\theta^{*}_{h}d\phi^{*}_{h}
-=\frac{1}{2}d\theta^{*}_{o}d\phi^{*}_{o}
+=\frac{1}{2}\,d\theta^{*}_{o}d\phi^{*}_{o}
 \]</span></p>
-<p>立体角測度の変換は <span class="math inline">\(d\omega_{h}=\left|\det{J_{f^{-1}_{3}}}\right|d\omega_{o}\)</span> である．<span class="math inline">\(d\omega=\sin{\theta}\,d\theta d\phi\)</span> より，</p>
+<p>立体角測度の変換は <span class="math inline">\(d\omega_{h}=\left|\det{J_{f^{-1}_{3}}}\right|\,d\omega_{o}\)</span> である．<span class="math inline">\(d\omega=\sin{\theta}\,d\theta d\phi\)</span> より，</p>
 <p><span class="math display">\[
 \left|\det{J_{f^{-1}_{3}}}\right|
 =\left|\frac{d\omega_{h}}{d\omega_{o}}\right|
@@ -558,7 +558,7 @@ d\theta^{*}_{h}d\phi^{*}_{h}
 </section>
 <section id="一般形" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="一般形"><span class="header-section-number">5</span> 一般形</h2>
-<p><span class="math inline">\(p_{h}(\boldsymbol{h})d\omega_{h}=p_{o}(\boldsymbol{o})d\omega_{o}\)</span> に，これまでの結果を代入する．</p>
+<p><span class="math inline">\(p_{h}(\boldsymbol{h})\,d\omega_{h}=p_{o}(\boldsymbol{o})\,d\omega_{o}\)</span> に，これまでの結果を代入する．</p>
 <p><span class="math display">\[
 p_{o}(\boldsymbol{o})
 =\frac{p_{h}(\boldsymbol{h})}{4\langle\boldsymbol{h},\boldsymbol{i}\rangle}

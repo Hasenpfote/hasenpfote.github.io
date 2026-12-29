@@ -33,7 +33,7 @@
 <li>法線 <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bh%7D"> で反射して方向 <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bo%7D"> を得る（反射の幾何だけで決まる）</li>
 </ol>
 <p>どちらの段階でも，写像で変数を移しても確率は変わらないことを利用する（測度論でいう押し出し測度（pushforward measure））．</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0Ap_%7Buv%7D(u,v)dudv%0A=p_%7Bh%7D(%5Cboldsymbol%7Bh%7D)d%5Comega_%7Bh%7D%0A=p_%7Bo%7D(%5Cboldsymbol%7Bo%7D)d%5Comega_%7Bo%7D%0A"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ap_%7Buv%7D(u,v)%5C,dudv%0A=p_%7Bh%7D(%5Cboldsymbol%7Bh%7D)%5C,d%5Comega_%7Bh%7D%0A=p_%7Bo%7D(%5Cboldsymbol%7Bo%7D)%5C,d%5Comega_%7Bo%7D%0A"></p>
 </section>
 <section id="記号" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="記号"><span class="header-section-number">2</span> 記号</h2>
@@ -42,14 +42,14 @@
 <section id="乱数から法線へ" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="乱数から法線へ"><span class="header-section-number">3</span> 乱数から法線へ</h2>
 <p>法線 <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bh%7D"> を，<img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bn%7D"> を基準軸とする球面座標 <img src="https://latex.codecogs.com/png.latex?(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D)"> で表し，サンプリングを写像 <img src="https://latex.codecogs.com/png.latex?f_%7B1%7D%5Ccolon(u,v)%5Cmapsto(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D)"> とする．面積測度の変換には，逆写像 <img src="https://latex.codecogs.com/png.latex?f%5E%7B-1%7D_%7B1%7D"> のヤコビ行列を使う．</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0AJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%0A=%5Cfrac%7B%5Cpartial(u,v)%7D%7B%5Cpartial(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D)%7D%0A,%5Cquad%0Adudv%0A=%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%7D%5Cright%7Cd%5Ctheta_%7Bh%7Dd%5Cphi_%7Bh%7D%0A"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%0A=%5Cfrac%7B%5Cpartial(u,v)%7D%7B%5Cpartial(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D)%7D%0A,%5Cquad%0Adudv%0A=%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%7D%5Cright%7C%5C,d%5Ctheta_%7Bh%7Dd%5Cphi_%7Bh%7D%0A"></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="fig-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Fig. 1. n を基準軸とする座標系"><img src="https://hasenpfote.github.io/posts/reflection-direction-pdf/fig-1.png" class="img-fluid figure-img" alt="Fig. 1. n を基準軸とする座標系"></a></p>
 <figcaption>Fig. 1. n を基準軸とする座標系</figcaption>
 </figure>
 </div>
-<p>上の式と立体角測度 <img src="https://latex.codecogs.com/png.latex?d%5Comega_%7Bh%7D=%5Csin%7B%5Ctheta_%7Bh%7D%7Dd%5Ctheta_%7Bh%7Dd%5Cphi_%7Bh%7D"> を <img src="https://latex.codecogs.com/png.latex?p_%7Buv%7D(u,v)dudv=p_%7Bh%7D(%5Cboldsymbol%7Bh%7D)d%5Comega_%7Bh%7D"> に代入すると，</p>
+<p>上の式と立体角測度 <img src="https://latex.codecogs.com/png.latex?d%5Comega_%7Bh%7D=%5Csin%7B%5Ctheta_%7Bh%7D%7D%5C,d%5Ctheta_%7Bh%7Dd%5Cphi_%7Bh%7D"> を <img src="https://latex.codecogs.com/png.latex?p_%7Buv%7D(u,v)%5C,dudv=p_%7Bh%7D(%5Cboldsymbol%7Bh%7D)%5C,d%5Comega_%7Bh%7D"> に代入すると，</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0Ap_%7Bh%7D(%5Cboldsymbol%7Bh%7D)%0A=p_%7Buv%7D(u(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D),v(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D))%5Cfrac%7B%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%7D%5Cright%7C%7D%7B%5Csin%7B%5Ctheta_%7Bh%7D%7D%7D%0A"></p>
 </section>
 <section id="法線から反射方向へ" class="level2" data-number="4">
@@ -80,15 +80,15 @@
 </div>
 </div>
 <p>したがって，逆写像 <img src="https://latex.codecogs.com/png.latex?f%5E%7B-1%7D_%7B2%7D"> のヤコビ行列は次のようになる．</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0AJ_%7Bf%5E%7B-1%7D_%7B2%7D%7D%0A=%5Cfrac%7B%5Cpartial(%5Ctheta%5E%7B*%7D_%7Bh%7D,%5Cphi%5E%7B*%7D_%7Bh%7D)%7D%7B%5Cpartial(%5Ctheta%5E%7B*%7D_%7Bo%7D,%5Cphi%5E%7B*%7D_%7Bo%7D)%7D%0A=%0A%5Cbegin%7Bbmatrix%7D%0A%5Cfrac%7B1%7D%7B2%7D%20&amp;%200%5C%5C%0A0%20&amp;%201%0A%5Cend%7Bbmatrix%7D%0A,%5Cquad%0A%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B2%7D%7D%7D%5Cright%7C%0A=%5Cfrac%7B1%7D%7B2%7D%0A,%5Cquad%0Ad%5Ctheta%5E%7B*%7D_%7Bh%7Dd%5Cphi%5E%7B*%7D_%7Bh%7D%0A=%5Cfrac%7B1%7D%7B2%7Dd%5Ctheta%5E%7B*%7D_%7Bo%7Dd%5Cphi%5E%7B*%7D_%7Bo%7D%0A"></p>
-<p>立体角測度の変換は <img src="https://latex.codecogs.com/png.latex?d%5Comega_%7Bh%7D=%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B3%7D%7D%7D%5Cright%7Cd%5Comega_%7Bo%7D"> である．<img src="https://latex.codecogs.com/png.latex?d%5Comega=%5Csin%7B%5Ctheta%7D%5C,d%5Ctheta%20d%5Cphi"> より，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AJ_%7Bf%5E%7B-1%7D_%7B2%7D%7D%0A=%5Cfrac%7B%5Cpartial(%5Ctheta%5E%7B*%7D_%7Bh%7D,%5Cphi%5E%7B*%7D_%7Bh%7D)%7D%7B%5Cpartial(%5Ctheta%5E%7B*%7D_%7Bo%7D,%5Cphi%5E%7B*%7D_%7Bo%7D)%7D%0A=%0A%5Cbegin%7Bbmatrix%7D%0A%5Cfrac%7B1%7D%7B2%7D%20&amp;%200%5C%5C%0A0%20&amp;%201%0A%5Cend%7Bbmatrix%7D%0A,%5Cquad%0A%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B2%7D%7D%7D%5Cright%7C%0A=%5Cfrac%7B1%7D%7B2%7D%0A,%5Cquad%0Ad%5Ctheta%5E%7B*%7D_%7Bh%7Dd%5Cphi%5E%7B*%7D_%7Bh%7D%0A=%5Cfrac%7B1%7D%7B2%7D%5C,d%5Ctheta%5E%7B*%7D_%7Bo%7Dd%5Cphi%5E%7B*%7D_%7Bo%7D%0A"></p>
+<p>立体角測度の変換は <img src="https://latex.codecogs.com/png.latex?d%5Comega_%7Bh%7D=%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B3%7D%7D%7D%5Cright%7C%5C,d%5Comega_%7Bo%7D"> である．<img src="https://latex.codecogs.com/png.latex?d%5Comega=%5Csin%7B%5Ctheta%7D%5C,d%5Ctheta%20d%5Cphi"> より，</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B3%7D%7D%7D%5Cright%7C%0A=%5Cleft%7C%5Cfrac%7Bd%5Comega_%7Bh%7D%7D%7Bd%5Comega_%7Bo%7D%7D%5Cright%7C%0A=%5Cleft%7C%5Cfrac%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%5C,d%5Ctheta%5E%7B*%7D_%7Bh%7Dd%5Cphi%5E%7B*%7D_%7Bh%7D%7D%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bo%7D%7D%5C,d%5Ctheta%5E%7B*%7D_%7Bo%7Dd%5Cphi%5E%7B*%7D_%7Bo%7D%7D%5Cright%7C%0A=%5Cfrac%7B1%7D%7B2%7D%5Cfrac%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bo%7D%7D%7D%0A"></p>
 <p>ここで <img src="https://latex.codecogs.com/png.latex?%5Ctheta%5E%7B*%7D_%7Bo%7D=2%5Ctheta%5E%7B*%7D_%7Bh%7D"> と 2 倍角の公式を使うと，<img src="https://latex.codecogs.com/png.latex?%5Ccos%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D=%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle"> より，</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B3%7D%7D%7D%5Cright%7C%0A=%5Cfrac%7B1%7D%7B2%7D%5Cfrac%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bo%7D%7D%7D%0A=%5Cfrac%7B1%7D%7B2%7D%5Cfrac%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%7B%5Csin%7B2%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%0A=%5Cfrac%7B1%7D%7B4%5Ccos%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%0A=%5Cfrac%7B1%7D%7B4%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle%7D%0A"></p>
 </section>
 <section id="一般形" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="一般形"><span class="header-section-number">5</span> 一般形</h2>
-<p><img src="https://latex.codecogs.com/png.latex?p_%7Bh%7D(%5Cboldsymbol%7Bh%7D)d%5Comega_%7Bh%7D=p_%7Bo%7D(%5Cboldsymbol%7Bo%7D)d%5Comega_%7Bo%7D"> に，これまでの結果を代入する．</p>
+<p><img src="https://latex.codecogs.com/png.latex?p_%7Bh%7D(%5Cboldsymbol%7Bh%7D)%5C,d%5Comega_%7Bh%7D=p_%7Bo%7D(%5Cboldsymbol%7Bo%7D)%5C,d%5Comega_%7Bo%7D"> に，これまでの結果を代入する．</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0Ap_%7Bo%7D(%5Cboldsymbol%7Bo%7D)%0A=%5Cfrac%7Bp_%7Bh%7D(%5Cboldsymbol%7Bh%7D)%7D%7B4%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle%7D%0A=p_%7Buv%7D(u(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D),v(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D))%5Cfrac%7B%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%7D%5Cright%7C%7D%7B4%5Csin%7B%5Ctheta_%7Bh%7D%7D%5Ccos%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%0A"></p>
 <p>実装では，<img src="https://latex.codecogs.com/png.latex?%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle%5Cle%200"> となる法線と，<img src="https://latex.codecogs.com/png.latex?%5Clangle%5Cboldsymbol%7Bn%7D,%5Cboldsymbol%7Bo%7D%5Crangle%5Cle%200"> となる反射方向の寄与を <img src="https://latex.codecogs.com/png.latex?0"> とする．</p>
 </section>
