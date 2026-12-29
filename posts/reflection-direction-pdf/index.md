@@ -30,9 +30,9 @@ $$
 どちらの段階でも，写像で変数を移しても確率は変わらないことを利用する（測度論でいう押し出し測度（pushforward measure））．
 
 $$
-p_{uv}(u,v)dudv
-=p_{h}(\boldsymbol{h})d\omega_{h}
-=p_{o}(\boldsymbol{o})d\omega_{o}
+p_{uv}(u,v)\,dudv
+=p_{h}(\boldsymbol{h})\,d\omega_{h}
+=p_{o}(\boldsymbol{o})\,d\omega_{o}
 $$
 
 ## 記号
@@ -61,12 +61,12 @@ J_{f^{-1}_{1}}
 =\frac{\partial(u,v)}{\partial(\theta_{h},\phi_{h})}
 ,\quad
 dudv
-=\left|\det{J_{f^{-1}_{1}}}\right|d\theta_{h}d\phi_{h}
+=\left|\det{J_{f^{-1}_{1}}}\right|\,d\theta_{h}d\phi_{h}
 $$
 
 ![Fig. 1. n を基準軸とする座標系](fig-1.png)
 
-上の式と立体角測度 $d\omega_{h}=\sin{\theta_{h}}d\theta_{h}d\phi_{h}$ を $p_{uv}(u,v)dudv=p_{h}(\boldsymbol{h})d\omega_{h}$ に代入すると，
+上の式と立体角測度 $d\omega_{h}=\sin{\theta_{h}}\,d\theta_{h}d\phi_{h}$ を $p_{uv}(u,v)\,dudv=p_{h}(\boldsymbol{h})\,d\omega_{h}$ に代入すると，
 
 $$
 p_{h}(\boldsymbol{h})
@@ -120,10 +120,10 @@ J_{f^{-1}_{2}}
 =\frac{1}{2}
 ,\quad
 d\theta^{*}_{h}d\phi^{*}_{h}
-=\frac{1}{2}d\theta^{*}_{o}d\phi^{*}_{o}
+=\frac{1}{2}\,d\theta^{*}_{o}d\phi^{*}_{o}
 $$
 
-立体角測度の変換は $d\omega_{h}=\left|\det{J_{f^{-1}_{3}}}\right|d\omega_{o}$ である．$d\omega=\sin{\theta}\,d\theta d\phi$ より，
+立体角測度の変換は $d\omega_{h}=\left|\det{J_{f^{-1}_{3}}}\right|\,d\omega_{o}$ である．$d\omega=\sin{\theta}\,d\theta d\phi$ より，
 
 $$
 \left|\det{J_{f^{-1}_{3}}}\right|
@@ -144,7 +144,7 @@ $$
 
 ## 一般形
 
-$p_{h}(\boldsymbol{h})d\omega_{h}=p_{o}(\boldsymbol{o})d\omega_{o}$ に，これまでの結果を代入する．
+$p_{h}(\boldsymbol{h})\,d\omega_{h}=p_{o}(\boldsymbol{o})\,d\omega_{o}$ に，これまでの結果を代入する．
 
 $$
 p_{o}(\boldsymbol{o})
