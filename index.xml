@@ -9,8 +9,132 @@
 <link>https://hasenpfote.github.io/</link>
 <atom:link href="https://hasenpfote.github.io/index.xml" rel="self" type="application/rss+xml"/>
 <description>A great sample blog</description>
-<generator>quarto-1.10.18</generator>
-<lastBuildDate>Thu, 03 Sep 2026 00:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.10</generator>
+<lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>サンプリングした反射方向の確率密度関数を導出</title>
+  <link>https://hasenpfote.github.io/posts/reflection-direction-pdf/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<section id="はじめに" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="はじめに"><span class="header-section-number">1</span> はじめに</h2>
+<p>この記事では，乱数からマイクロファセット法線を生成し，その法線で反射方向を求める場合の確率密度関数（PDF）を導出する．まず特定の分布は仮定せず一般形を導き，次に具体例として GGX の NDF サンプリングを適用する．</p>
+<p>求める一般形は次の式である．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ap_%7Bo%7D(%5Cboldsymbol%7Bo%7D)%0A=%5Cfrac%7Bp_%7Bh%7D(%5Cboldsymbol%7Bh%7D)%7D%7B4%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle%7D%0A"></p>
+<p>ここで <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bi%7D"> は 与えられる方向，<img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bo%7D"> は反射方向，<img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bh%7D"> はサンプリングするマイクロファセット法線であり，<img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bi%7D"> と <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bo%7D"> の半方向に一致する．詳しい記号は次節にまとめる．</p>
+<p>導出は 2 段階に分ける．</p>
+<ol type="1">
+<li><img src="https://latex.codecogs.com/png.latex?(u,%20v)"> からマイクロファセット法線 <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bh%7D"> を生成する（サンプリング方法に依存）</li>
+<li>法線 <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bh%7D"> で反射して方向 <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bo%7D"> を得る（反射の幾何だけで決まる）</li>
+</ol>
+<p>どちらの段階でも，写像で変数を移しても確率は変わらないことを利用する（測度論でいう押し出し測度（pushforward measure））．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ap_%7Buv%7D(u,v)dudv%0A=p_%7Bh%7D(%5Cboldsymbol%7Bh%7D)d%5Comega_%7Bh%7D%0A=p_%7Bo%7D(%5Cboldsymbol%7Bo%7D)d%5Comega_%7Bo%7D%0A"></p>
+</section>
+<section id="記号" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="記号"><span class="header-section-number">2</span> 記号</h2>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Barray%7D%7Bc%7Cl%7D%0A%5Ctext%7B%E8%A8%98%E5%8F%B7%7D%20&amp;%20%5Ctext%7B%E6%84%8F%E5%91%B3%7D%5C%5C%0A%5Chline%0A%5Cboldsymbol%7Bn%7D%20&amp;%20%5Ctext%7B%E3%83%9E%E3%82%AF%E3%83%AD%E8%A1%A8%E9%9D%A2%E3%81%AE%E6%B3%95%E7%B7%9A%7D%5C%5C%0A%5Cboldsymbol%7Bi%7D%20&amp;%20%5Ctext%7B%E4%B8%8E%E3%81%88%E3%82%89%E3%82%8C%E3%82%8B%E6%96%B9%E5%90%91%7D%5C%5C%0A%5Cboldsymbol%7Bo%7D%20&amp;%20%5Ctext%7B%E5%8F%8D%E5%B0%84%E6%96%B9%E5%90%91%7D%5C%5C%0A%5Cboldsymbol%7Bh%7D%20&amp;%20%5Ctext%7B%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%99%E3%82%8B%E3%83%9E%E3%82%A4%E3%82%AF%E3%83%AD%E3%83%95%E3%82%A1%E3%82%BB%E3%83%83%E3%83%88%E6%B3%95%E7%B7%9A%EF%BC%88%E5%8D%8A%E6%96%B9%E5%90%91%EF%BC%89%7D%5C%5C%0Ap_%7Bh%7D,%5C,p_%7Bo%7D%20&amp;%20%5Cboldsymbol%7Bh%7D,%5C,%5Cboldsymbol%7Bo%7D%5C%20%5Ctext%7B%E3%81%AE%E7%AB%8B%E4%BD%93%E8%A7%92%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%20PDF%7D%5C%5C%0A%5Ctheta_%7Bh%7D,%5C,%5Cphi_%7Bh%7D%20&amp;%20%5Cboldsymbol%7Bn%7D%5C%20%5Ctext%7B%E3%82%92%E5%9F%BA%E6%BA%96%E8%BB%B8%E3%81%A8%E3%81%97%E3%81%9F%7D%5C%20%5Cboldsymbol%7Bh%7D%5C%20%5Ctext%7B%E3%81%AE%E8%A7%92%E5%BA%A6%7D%5C%5C%0A%5Ctheta%5E%7B*%7D_%7Bh%7D,%5C,%5Cphi%5E%7B*%7D_%7Bh%7D%20&amp;%20%5Cboldsymbol%7Bi%7D%5C%20%5Ctext%7B%E3%82%92%E5%9F%BA%E6%BA%96%E8%BB%B8%E3%81%A8%E3%81%97%E3%81%9F%7D%5C%20%5Cboldsymbol%7Bh%7D%5C%20%5Ctext%7B%E3%81%AE%E8%A7%92%E5%BA%A6%7D%5C%5C%0A%5Ctheta%5E%7B*%7D_%7Bo%7D,%5C,%5Cphi%5E%7B*%7D_%7Bo%7D%20&amp;%20%5Cboldsymbol%7Bi%7D%5C%20%5Ctext%7B%E3%82%92%E5%9F%BA%E6%BA%96%E8%BB%B8%E3%81%A8%E3%81%97%E3%81%9F%7D%5C%20%5Cboldsymbol%7Bo%7D%5C%20%5Ctext%7B%E3%81%AE%E8%A7%92%E5%BA%A6%7D%5C%5C%0A%5Cend%7Barray%7D%0A"></p>
+</section>
+<section id="乱数から法線へ" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="乱数から法線へ"><span class="header-section-number">3</span> 乱数から法線へ</h2>
+<p>法線 <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bh%7D"> を，<img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bn%7D"> を基準軸とする球面座標 <img src="https://latex.codecogs.com/png.latex?(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D)"> で表し，サンプリングを写像 <img src="https://latex.codecogs.com/png.latex?f_%7B1%7D%5Ccolon(u,v)%5Cmapsto(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D)"> とする．面積測度の変換には，逆写像 <img src="https://latex.codecogs.com/png.latex?f%5E%7B-1%7D_%7B1%7D"> のヤコビ行列を使う．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%0A=%5Cfrac%7B%5Cpartial(u,v)%7D%7B%5Cpartial(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D)%7D%0A,%5Cquad%0Adudv%0A=%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%7D%5Cright%7Cd%5Ctheta_%7Bh%7Dd%5Cphi_%7Bh%7D%0A"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fig-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Fig. 1. n を基準軸とする座標系"><img src="https://hasenpfote.github.io/posts/reflection-direction-pdf/fig-1.png" class="img-fluid figure-img" alt="Fig. 1. n を基準軸とする座標系"></a></p>
+<figcaption>Fig. 1. n を基準軸とする座標系</figcaption>
+</figure>
+</div>
+<p>上の式と立体角測度 <img src="https://latex.codecogs.com/png.latex?d%5Comega_%7Bh%7D=%5Csin%7B%5Ctheta_%7Bh%7D%7Dd%5Ctheta_%7Bh%7Dd%5Cphi_%7Bh%7D"> を <img src="https://latex.codecogs.com/png.latex?p_%7Buv%7D(u,v)dudv=p_%7Bh%7D(%5Cboldsymbol%7Bh%7D)d%5Comega_%7Bh%7D"> に代入すると，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ap_%7Bh%7D(%5Cboldsymbol%7Bh%7D)%0A=p_%7Buv%7D(u(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D),v(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D))%5Cfrac%7B%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%7D%5Cright%7C%7D%7B%5Csin%7B%5Ctheta_%7Bh%7D%7D%7D%0A"></p>
+</section>
+<section id="法線から反射方向へ" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="法線から反射方向へ"><span class="header-section-number">4</span> 法線から反射方向へ</h2>
+<p>法線 <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bh%7D"> による反射を，写像 <img src="https://latex.codecogs.com/png.latex?f_%7B3%7D%5Ccolon%5Cboldsymbol%7Bh%7D%5Cmapsto%5Cboldsymbol%7Bo%7D"> とする．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cboldsymbol%7Bo%7D%0A=2%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle%5Cboldsymbol%7Bh%7D-%5Cboldsymbol%7Bi%7D%0A,%5Cquad%0A%5Cboldsymbol%7Bh%7D%0A=%5Cfrac%7B%5Cboldsymbol%7Bi%7D+%5Cboldsymbol%7Bo%7D%7D%7B%5C%7C%5Cboldsymbol%7Bi%7D+%5Cboldsymbol%7Bo%7D%5C%7C%7D%0A"></p>
+<p>ここでは，<img src="https://latex.codecogs.com/png.latex?%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle%5Cgt%200"> の範囲で考える．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bi%7D"> を基準軸（<img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bz%7D=%5Cboldsymbol%7Bi%7D">）にとり，角度の対応を写像 <img src="https://latex.codecogs.com/png.latex?f_%7B2%7D%5Ccolon(%5Ctheta%5E%7B*%7D_%7Bh%7D,%5Cphi%5E%7B*%7D_%7Bh%7D)%5Cmapsto(%5Ctheta%5E%7B*%7D_%7Bo%7D,%5Cphi%5E%7B*%7D_%7Bo%7D)"> とする．<img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bh%7D"> は <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bi%7D"> と <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%7Bo%7D"> を二等分するので，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Ctheta%5E%7B*%7D_%7Bo%7D%0A=2%5Ctheta%5E%7B*%7D_%7Bh%7D%0A,%5Cquad%0A%5Cphi%5E%7B*%7D_%7Bo%7D%0A=%5Cphi%5E%7B*%7D_%7Bh%7D%0A"></p>
+<p>である．</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="fig-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Fig. 2. i を基準軸とする座標系"><img src="https://hasenpfote.github.io/posts/reflection-direction-pdf/fig-2.png" class="img-fluid figure-img" alt="Fig. 2. i を基準軸とする座標系"></a></p>
+<figcaption>Fig. 2. i を基準軸とする座標系</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+ノート
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>GeoGebra のレンダリングに問題があり，方位角にずれがあるように見えるが，実際の値は一致している．</p>
+</div>
+</div>
+<p>したがって，逆写像 <img src="https://latex.codecogs.com/png.latex?f%5E%7B-1%7D_%7B2%7D"> のヤコビ行列は次のようになる．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AJ_%7Bf%5E%7B-1%7D_%7B2%7D%7D%0A=%5Cfrac%7B%5Cpartial(%5Ctheta%5E%7B*%7D_%7Bh%7D,%5Cphi%5E%7B*%7D_%7Bh%7D)%7D%7B%5Cpartial(%5Ctheta%5E%7B*%7D_%7Bo%7D,%5Cphi%5E%7B*%7D_%7Bo%7D)%7D%0A=%0A%5Cbegin%7Bbmatrix%7D%0A%5Cfrac%7B1%7D%7B2%7D%20&amp;%200%5C%5C%0A0%20&amp;%201%0A%5Cend%7Bbmatrix%7D%0A,%5Cquad%0A%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B2%7D%7D%7D%5Cright%7C%0A=%5Cfrac%7B1%7D%7B2%7D%0A,%5Cquad%0Ad%5Ctheta%5E%7B*%7D_%7Bh%7Dd%5Cphi%5E%7B*%7D_%7Bh%7D%0A=%5Cfrac%7B1%7D%7B2%7Dd%5Ctheta%5E%7B*%7D_%7Bo%7Dd%5Cphi%5E%7B*%7D_%7Bo%7D%0A"></p>
+<p>立体角測度の変換は <img src="https://latex.codecogs.com/png.latex?d%5Comega_%7Bh%7D=%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B3%7D%7D%7D%5Cright%7Cd%5Comega_%7Bo%7D"> である．<img src="https://latex.codecogs.com/png.latex?d%5Comega=%5Csin%7B%5Ctheta%7D%5C,d%5Ctheta%20d%5Cphi"> より，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B3%7D%7D%7D%5Cright%7C%0A=%5Cleft%7C%5Cfrac%7Bd%5Comega_%7Bh%7D%7D%7Bd%5Comega_%7Bo%7D%7D%5Cright%7C%0A=%5Cleft%7C%5Cfrac%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%5C,d%5Ctheta%5E%7B*%7D_%7Bh%7Dd%5Cphi%5E%7B*%7D_%7Bh%7D%7D%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bo%7D%7D%5C,d%5Ctheta%5E%7B*%7D_%7Bo%7Dd%5Cphi%5E%7B*%7D_%7Bo%7D%7D%5Cright%7C%0A=%5Cfrac%7B1%7D%7B2%7D%5Cfrac%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bo%7D%7D%7D%0A"></p>
+<p>ここで <img src="https://latex.codecogs.com/png.latex?%5Ctheta%5E%7B*%7D_%7Bo%7D=2%5Ctheta%5E%7B*%7D_%7Bh%7D"> と 2 倍角の公式を使うと，<img src="https://latex.codecogs.com/png.latex?%5Ccos%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D=%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle"> より，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B3%7D%7D%7D%5Cright%7C%0A=%5Cfrac%7B1%7D%7B2%7D%5Cfrac%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bo%7D%7D%7D%0A=%5Cfrac%7B1%7D%7B2%7D%5Cfrac%7B%5Csin%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%7B%5Csin%7B2%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%0A=%5Cfrac%7B1%7D%7B4%5Ccos%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%0A=%5Cfrac%7B1%7D%7B4%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle%7D%0A"></p>
+</section>
+<section id="一般形" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="一般形"><span class="header-section-number">5</span> 一般形</h2>
+<p><img src="https://latex.codecogs.com/png.latex?p_%7Bh%7D(%5Cboldsymbol%7Bh%7D)d%5Comega_%7Bh%7D=p_%7Bo%7D(%5Cboldsymbol%7Bo%7D)d%5Comega_%7Bo%7D"> に，これまでの結果を代入する．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ap_%7Bo%7D(%5Cboldsymbol%7Bo%7D)%0A=%5Cfrac%7Bp_%7Bh%7D(%5Cboldsymbol%7Bh%7D)%7D%7B4%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle%7D%0A=p_%7Buv%7D(u(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D),v(%5Ctheta_%7Bh%7D,%5Cphi_%7Bh%7D))%5Cfrac%7B%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%7D%5Cright%7C%7D%7B4%5Csin%7B%5Ctheta_%7Bh%7D%7D%5Ccos%7B%5Ctheta%5E%7B*%7D_%7Bh%7D%7D%7D%0A"></p>
+<p>実装では，<img src="https://latex.codecogs.com/png.latex?%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle%5Cle%200"> となる法線と，<img src="https://latex.codecogs.com/png.latex?%5Clangle%5Cboldsymbol%7Bn%7D,%5Cboldsymbol%7Bo%7D%5Crangle%5Cle%200"> となる反射方向の寄与を <img src="https://latex.codecogs.com/png.latex?0"> とする．</p>
+</section>
+<section id="ggx-の場合" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="ggx-の場合"><span class="header-section-number">6</span> GGX の場合</h2>
+<p>例として，等方性 GGX の NDF サンプリングに適用する．</p>
+<section id="ndf-と法線の-pdf" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="ndf-と法線の-pdf"><span class="header-section-number">6.1</span> NDF と法線の PDF</h3>
+<p>等方性 GGX の NDF は次の式である．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AD(%5Cboldsymbol%7Bh%7D)%0A=%5Cfrac%7B%5Calpha%5E%7B2%7D%7D%7B%5Cpi%5Ccos%5E%7B4%7D%7B%5Ctheta_%7Bh%7D%7D(%5Calpha%5E%7B2%7D+%5Ctan%5E%7B2%7D%7B%5Ctheta_%7Bh%7D%7D)%5E%7B2%7D%7D%0A=%5Cfrac%7B%5Calpha%5E%7B2%7D%7D%7B%5Cpi(%5Ccos%5E%7B2%7D%7B%5Ctheta_%7Bh%7D%7D(%5Calpha%5E%7B2%7D-1)+1)%5E%7B2%7D%7D%0A"></p>
+<p><img src="https://latex.codecogs.com/png.latex?D"> は次の正規化条件を満たす．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cint_%7B%5COmega%5E%7B+%7D%7DD(%5Cboldsymbol%7Bh%7D)%5Clangle%5Cboldsymbol%7Bn%7D,%5Cboldsymbol%7Bh%7D%5Crangle%5C,d%5Comega_%7Bh%7D%0A=1%0A"></p>
+</section>
+<section id="サンプリング式と逆変換" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="サンプリング式と逆変換"><span class="header-section-number">6.2</span> サンプリング式と逆変換</h3>
+<p>粗さを <img src="https://latex.codecogs.com/png.latex?%5Calpha%5Cgt%200"> とする．サンプリング <img src="https://latex.codecogs.com/png.latex?f_%7B1%7D"> は次の式で与えられる．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Ctheta_%7Bh%7D%0A=%5Carccos%7B%5Csqrt%7B%5Cfrac%7B1-u%7D%7Bu(%5Calpha%5E%7B2%7D-1)+1%7D%7D%7D%0A,%5Cquad%0A%5Cphi_%7Bh%7D%0A=2%5Cpi%20v%0A"></p>
+<p>逆写像 <img src="https://latex.codecogs.com/png.latex?f%5E%7B-1%7D_%7B1%7D"> は次のようになる．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Au%0A=%5Cfrac%7B1-%5Ccos%5E%7B2%7D%7B%5Ctheta_%7Bh%7D%7D%7D%7B%5Ccos%5E%7B2%7D%7B%5Ctheta_%7Bh%7D%7D(%5Calpha%5E%7B2%7D-1)+1%7D%0A,%5Cquad%0Av%0A=%5Cfrac%7B%5Cphi_%7Bh%7D%7D%7B2%5Cpi%7D%0A"></p>
+</section>
+<section id="法線の-pdf" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="法線の-pdf"><span class="header-section-number">6.3</span> 法線の PDF</h3>
+<p>乱数は一様なので <img src="https://latex.codecogs.com/png.latex?p_%7Buv%7D=1"> である．したがって，</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ap_%7Bh%7D(%5Cboldsymbol%7Bh%7D)%0A=%5Cfrac%7B%5Cleft%7C%5Cdet%7BJ_%7Bf%5E%7B-1%7D_%7B1%7D%7D%7D%5Cright%7C%7D%7B%5Csin%7B%5Ctheta_%7Bh%7D%7D%7D%0A=%5Cfrac%7B%5Calpha%5E%7B2%7D%5Ccos%5Ctheta_%7Bh%7D%7D%7B%5Cpi%5Cleft(%5Ccos%5E%7B2%7D%5Ctheta_%7Bh%7D(%5Calpha%5E%7B2%7D-1)+1%5Cright)%5E%7B2%7D%7D%0A=D(%5Cboldsymbol%7Bh%7D)%5Clangle%5Cboldsymbol%7Bn%7D,%5Cboldsymbol%7Bh%7D%5Crangle%0A"></p>
+</section>
+<section id="反射方向の-pdf" class="level3" data-number="6.4">
+<h3 data-number="6.4" class="anchored" data-anchor-id="反射方向の-pdf"><span class="header-section-number">6.4</span> 反射方向の PDF</h3>
+<p>一般形に代入して，次を得る．</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ap_%7Bo%7D(%5Cboldsymbol%7Bo%7D)%0A=%5Cfrac%7BD(%5Cboldsymbol%7Bh%7D)%5Clangle%5Cboldsymbol%7Bn%7D,%5Cboldsymbol%7Bh%7D%5Crangle%7D%7B4%5Clangle%5Cboldsymbol%7Bh%7D,%5Cboldsymbol%7Bi%7D%5Crangle%7D%0A"></p>
+</section>
+</section>
+<section id="references" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="references"><span class="header-section-number">7</span> References</h2>
+<ul>
+<li>Walter, B. (2005). <em>Notes on the Ward BRDF</em> (Technical Report No.&nbsp;PCG-05-06). Cornell University, Program of Computer Graphics. <a href="https://www.graphics.cornell.edu/~bjw/wardnotes.pdf" class="uri">https://www.graphics.cornell.edu/~bjw/wardnotes.pdf</a></li>
+</ul>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> トップに戻る</a> ]]></description>
+  <category>math</category>
+  <category>computergraphics</category>
+  <guid>https://hasenpfote.github.io/posts/reflection-direction-pdf/</guid>
+  <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+</item>
 <item>
   <title>2D Simplex Noise の数学</title>
   <link>https://hasenpfote.github.io/posts/2d-simplex-noise-math.html</link>
@@ -16544,7 +16668,7 @@ font-style: inherit;">4</span>)</span></code></pre></div></div>
 <h3 data-number="1.1" class="anchored" data-anchor-id="補足-期待値について"><span class="header-section-number">1.1</span> 補足: 期待値について</h3>
 <p>期待値に全確率の定理を適用すると,</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Balign*%7D%0AE%5BX%5D%0A&amp;=%5Csum_%7Bi%7D%20x_%7Bi%7D%5C,P(X=x_%7Bi%7D)%5C%5C%0A&amp;=%5Csum_%7Bi%7D%20x_%7Bi%7D%20%5Csum_%7Bj%7D%20P(X=x_%7Bi%7D%7CY_%7Bj%7D)%5C,P(Y_%7Bj%7D)%20%5Cquad%20%5Ctext%7B(Law%20of%20total%20probability)%7D%5C%5C%0A&amp;=%5Csum_%7Bj%7D%20%5Cleft(%5Csum_%7Bi%7D%20x_%7Bi%7D%5C,P(X=x_%7Bi%7D%7CY_%7Bj%7D)%5Cright)%20P(Y_%7Bj%7D)%5C%5C%0A&amp;=%5Csum_%7Bj%7D%20E%5BX%7CY_%7Bj%7D%5D%5C,P(Y_%7Bj%7D)%0A%5Cend%7Balign*%7D%0A"></p>
-<div class="callout callout-style-default callout-note callout-titled" title="条件付き確率による全確率の定理">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -17380,7 +17504,7 @@ font-style: inherit;">#define COMPARISON_MODE 1</span></span></code></pre></div>
 <p><img src="https://latex.codecogs.com/png.latex?z"> 軸周りにサンプリングした方向を任意の方向 <img src="https://latex.codecogs.com/png.latex?%5Cvec%7Bn%7D"> まわりにサンプリングした方向に回転させる式 <img src="https://latex.codecogs.com/png.latex?(3)"> を見ると，3 つのベクトルがある.</p>
 <p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Balign*%7D%0A%5Cvec%7Bb%7D_%7B1%7D%0A&amp;=%0A%5Cleft(%0A1%20-%20%5Cfrac%7Bn%5E%7B2%7D_%7Bx%7D%7D%7B1%20+%20n_%7Bz%7D%7D,%20-%20%5Cfrac%7Bn_%7Bx%7D%20n_%7By%7D%7D%7B1%20+%20n_%7Bz%7D%7D,%20-%20n_%7Bx%7D%0A%5Cright)%5E%7B%5Cmathsf%7BT%7D%7D%0A%5Ctag%7B4%7D%5C%5C%0A%5Cvec%7Bb%7D_%7B2%7D%0A&amp;=%0A%5Cleft(%0A-%20%5Cfrac%7Bn_%7Bx%7D%20n_%7By%7D%7D%7B1%20+%20n_%7Bz%7D%7D,%201%20-%20%5Cfrac%7Bn%5E%7B2%7D_%7By%7D%7D%7B1%20+%20n_%7Bz%7D%7D,%20-%20n_%7By%7D%0A%5Cright)%5E%7B%5Cmathsf%7BT%7D%7D%0A%5Ctag%7B5%7D%5C%5C%0A%5Cvec%7Bn%7D%0A&amp;=%0A%5Cleft(%0An_%7Bx%7D,%20n_%7By%7D,%20n_%7Bz%7D%0A%5Cright)%5E%7B%5Cmathsf%7BT%7D%7D%0A%5Ctag%7B6%7D%5C%5C%0A%5Cend%7Balign*%7D%0A"></p>
 <p>これらの式は，<img src="https://latex.codecogs.com/png.latex?%5Cvec%7Bn%7D"> を <img src="https://latex.codecogs.com/png.latex?z"> 軸とする基底である.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="特異点への対処について">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -19342,213 +19466,6 @@ font-style: inherit;">]</span></span></code></pre></div></div>
   <category>gatsby</category>
   <guid>https://hasenpfote.github.io/posts/gatsby-starter-lumen-archive-implementation/</guid>
   <pubDate>Tue, 19 Jan 2021 00:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>複素数における回転の表現と補間</title>
-  <link>https://hasenpfote.github.io/posts/representation-and-interpolation-of-rotations-in-complex-numbers.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<section id="概要" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="概要"><span class="header-section-number">1</span> 概要</h2>
-<p>複素数における回転の表現と補間について簡単に整理をする．</p>
-</section>
-<section id="回転の表現" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="回転の表現"><span class="header-section-number">2</span> 回転の表現</h2>
-<p>定義は</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cmathbb%7BC%7D_1%20:=%20%5C%7Bp%20%5Cin%20%5Cmathbb%7BC%7D%20%5Cmid%20%7Cp%7C=1%20%5C%7D=%5C%7Be%5E%7B%5Ctheta%5Cmathbb%7Bi%7D%7D%20%5Cmid%20%5Ctheta%20%5Cin%20%5Cmathbb%7BR%7D%20%5C%7D%0A"></p>
-<p><img src="https://latex.codecogs.com/png.latex?e%5E%7B%5Ctheta%5Cmathbb%7Bi%7D%7D"> はオイラーの公式<sup>1</sup>で</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0Ae%5E%7B%5Ctheta%5Cmathbb%7Bi%7D%7D%0A=%5Ccos%7B(%5Ctheta)%7D%20+%20%5Csin%7B(%5Ctheta)%7D%20%5Cmathbb%7Bi%7D%0A"></p>
-</section>
-<section id="補間の方法" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="補間の方法"><span class="header-section-number">3</span> 補間の方法</h2>
-<p><img src="https://latex.codecogs.com/png.latex?p=a+b%5Cmathbb%7Bi%7D,%20%5Chspace%7B3pt%7D%20q=c+d%5Cmathbb%7Bi%7D%20%5Cin%20%5Cmathbb%7BC%7D_1"> 間を <img src="https://latex.codecogs.com/png.latex?h%20%5Cin%20%5Cmathbb%7BR%7D"> で補間する方法．</p>
-<section id="線形補間" class="level3" data-number="3.1">
-<h3 data-number="3.1" class="anchored" data-anchor-id="線形補間"><span class="header-section-number">3.1</span> 線形補間</h3>
-<p>定義は</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Coperatorname%7BLERP%7D(p,q;h)%0A=(1-h)p%20+%20hq%0A"></p>
-<p>特徴は</p>
-<ul>
-<li>大きさを維持しない</li>
-<li>速度は不定</li>
-</ul>
-</section>
-<section id="正規化線形補間" class="level3" data-number="3.2">
-<h3 data-number="3.2" class="anchored" data-anchor-id="正規化線形補間"><span class="header-section-number">3.2</span> 正規化線形補間</h3>
-<p>定義は</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Coperatorname%7BnLERP%7D(p,q;h)%0A=%5Cfrac%7B%5Coperatorname%7BLERP%7D(p,q;h)%7D%7B%7C%5Coperatorname%7BLERP%7D(p,q;h)%7C%7D%0A"></p>
-<p>特徴は</p>
-<ul>
-<li>大きさを維持</li>
-<li>速度は不定</li>
-</ul>
-</section>
-<section id="球面線形補間" class="level3" data-number="3.3">
-<h3 data-number="3.3" class="anchored" data-anchor-id="球面線形補間"><span class="header-section-number">3.3</span> 球面線形補間</h3>
-<p>定義は</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Coperatorname%7BSLERP%7D(p,q;h)%0A=p%20%5Ccdot%20(p%5E%7B-1%7D%20%5Ccdot%20q)%5Eh%0A=p%20%5Ccdot%20%5Cexp%7B(h%20%5Clog%7B(p%5E%7B-1%7D%20%5Ccdot%20q)%7D)%7D%0A"></p>
-<p>特徴は</p>
-<ul>
-<li>大きさを維持</li>
-<li>速度は一定</li>
-</ul>
-</section>
-<section id="スプライン補間" class="level3" data-number="3.4">
-<h3 data-number="3.4" class="anchored" data-anchor-id="スプライン補間"><span class="header-section-number">3.4</span> スプライン補間</h3>
-<p>定義は</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Coperatorname%7BSQUAD%7D(p_%7Bi%7D,%20p_%7Bi+1%7D,%20s_%7Bi%7D,%20s%7Bi+1%7D;%20h)%0A=%5Coperatorname%7BSLERP%7D(%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%20h),%20%5Coperatorname%7BSLERP%7D(s_%7Bi%7D,%20s_%7Bi+1%7D;%20h),%202h(1-h))%0A"></p>
-<p>ここで <img src="https://latex.codecogs.com/png.latex?p_%7Bi%7D,%20p_%7Bi+1%7D,%20s_%7Bi%7D,%20s_%7Bi+1%7D%20%5Cin%20%5Cmathbb%7BC%7D_1"> で <img src="https://latex.codecogs.com/png.latex?s_%7Bi%7D"> は次式で表される．</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0As_%7Bi%7D%0A=p_%7Bi%7D%20%5Cexp%7B%5Cleft(-%20%5Cfrac%7B%5Clog%7B(p_%7Bi%7D%5E%7B-1%7D%20p_%7Bi-1%7D)%7D%20+%20%5Clog%7B(p_%7Bi%7D%5E%7B-1%7D%20p_%7Bi+1%7D)%7D%7D%7B4%7D%5Cright)%7D%0A"></p>
-</section>
-</section>
-<section id="ethetamathbbi-の補間" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="ethetamathbbi-の補間"><span class="header-section-number">4</span> <img src="https://latex.codecogs.com/png.latex?e%5E%7B%5Ctheta%5Cmathbb%7Bi%7D%7D"> の補間</h2>
-<p>一般的な回転を表現する複素数での補間は，常に最短円弧を描く補間となる．</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<iframe src="https://www.desmos.com/calculator/vpaaszozce?embed=">
-</iframe>
-<figcaption>
-Fig. 1. 最短円弧を描く補間
-</figcaption>
-</figure>
-</div>
-<p>なす角が180度を超える場合に最長円弧を描く補間にするには<sup>2</sup></p>
-<ol type="1">
-<li>複素数の偏角の主値の範囲を <img src="https://latex.codecogs.com/png.latex?(-%5Cpi,%20%5Cpi%5D"> とし <img src="https://latex.codecogs.com/png.latex?p,%20q"> の角度を <img src="https://latex.codecogs.com/png.latex?%5B0,%5Cpi)"> で求める</li>
-</ol>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%20%20%5Cbegin%7Baligned%7D%0A%20%20%5Cphi=%0A%20%20%5Cbegin%7Bcases%7D%0A%20%20%20%20Arg%7B(p)%7D%20+%202%5Cpi%20&amp;%20%5Ctext%7Bif%20%7D%20Arg%7B(p)%7D%20%3C%200%5C%5C%0A%20%20%20%20Arg%7B(p)%7D%20&amp;%20%5Ctext%7Botherwise%7D%0A%20%20%5Cend%7Bcases%7D%5C%5C%0A%20%20%5C%5C%0A%20%20%5Cpsi=%0A%20%20%5Cbegin%7Bcases%7D%0A%20%20%20%20Arg%7B(q)%7D%20+%202%5Cpi%20&amp;%20%5Ctext%7Bif%20%7D%20Arg%7B(q)%7D%20%3C%200%5C%5C%0A%20%20%20%20Arg%7B(q)%7D%20&amp;%20%5Ctext%7Botherwise%7D%0A%20%20%5Cend%7Bcases%7D%0A%20%20%5Cend%7Baligned%7D%0A%20%20"></p>
-<ol start="2" type="1">
-<li>向きを求める</li>
-</ol>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%20%20%5Cbegin%7Baligned%7D%0A%20%20d=%0A%20%20%5Cbegin%7Bvmatrix%7D%0A%20%20p.x%20&amp;%20q.x%5C%5C%0A%20%20p.y%20&amp;%20q.y%0A%20%20%5Cend%7Bvmatrix%7D%0A%20%20=p.x%20%5Ccdot%20q.y%20-%20p.y%20%5Ccdot%20q.x%0A%20%20%5Cend%7Baligned%7D%0A%20%20"></p>
-<ol start="3" type="1">
-<li>なす角を決定する</li>
-</ol>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%20%20%5Cbegin%7Baligned%7D%0A%20%20%5Calpha=%0A%20%20%5Cbegin%7Bcases%7D%0A%20%20%5Cbegin%7Bcases%7D%0A%20%20%20%20%5Ccos%5E%7B-1%7D%7B(%5Clangle%20p,%20q%20%5Crangle)%7D%20&amp;%20%5Ctext%7Bif%20%7D%20d%20%3C%200%5C%5C%0A%20%20%20%202%20%5Cpi%20-%20%5Ccos%5E%7B-1%7D%7B(%5Clangle%20p,%20q%20%5Crangle)%7D%20&amp;%20%5Ctext%7Botherwise%7D%0A%20%20%5Cend%7Bcases%7D%0A%20%20&amp;%20%5Ctext%7Bif%20%7D%20%5Cpsi%20-%20%5Cphi%20%3C%200%5C%5C%0A%20%20%5Cbegin%7Bcases%7D%0A%20%20%20%202%20%5Cpi%20-%20%5Ccos%5E%7B-1%7D%7B(%5Clangle%20p,%20q%20%5Crangle)%7D%20&amp;%20%5Ctext%7Bif%20%7D%20d%20%3C%200%5C%5C%0A%20%20%20%20%5Ccos%5E%7B-1%7D%7B(%5Clangle%20p,%20q%20%5Crangle)%7D%20&amp;%20%5Ctext%7Botherwise%7D%0A%20%20%5Cend%7Bcases%7D%0A%20%20&amp;%20%5Ctext%7Botherwise%7D%0A%20%20%5Cend%7Bcases%7D%0A%20%20%5Cend%7Baligned%7D%0A%20%20"></p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<iframe src="https://www.desmos.com/calculator/z9ucokttw8?embed=">
-</iframe>
-<figcaption>
-Fig. 2. 最長円弧を描く補間
-</figcaption>
-</figure>
-</div>
-</section>
-<section id="efractheta2mathbbi-の補間" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="efractheta2mathbbi-の補間"><span class="header-section-number">5</span> <img src="https://latex.codecogs.com/png.latex?e%5E%7B%5Cfrac%7B%5Ctheta%7D%7B2%7D%5Cmathbb%7Bi%7D%7D"> の補間</h2>
-<p>半角形式の補間は，なす角が180度を超えると最長円弧を描く補間となる．半角形式は半円で360度を表現し残りは繰り返しとなるので <img src="https://latex.codecogs.com/png.latex?%5Cpm%20e%5E%7B%5Cfrac%7B%5Ctheta%7D%7B2%7D%5Cmathbb%7Bi%7D%7D"> は同じ回転を表現する．</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<iframe src="https://www.desmos.com/calculator/usdbcrfr30?embed=">
-</iframe>
-<figcaption>
-Fig. 3. 半角形式の補間
-</figcaption>
-</figure>
-</div>
-<p>なす角が180度を超える場合に最短円弧を描く補間にするには<sup>3</sup></p>
-<ul>
-<li><p>なす角が180度を超える場合に片方の符号を反転し補間を行う</p>
-<p><strong>符号を反転しても同じ回転を表現することを利用</strong></p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0Ar=%0A%5Cbegin%7Bcases%7D%0A-q%20&amp;%20%5Ctext%7Bif%20%7D%20%5Clangle%20p,%20q%20%5Crangle%20%5Clt%200%5C%5C%0A+q%20&amp;%20%5Ctext%7Botherwise%7D%0A%5Cend%7Bcases%7D%0A%5Cend%7Baligned%7D%0A"></p></li>
-</ul>
-</section>
-<section id="球面線形補間の別形式" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="球面線形補間の別形式"><span class="header-section-number">6</span> 球面線形補間の別形式</h2>
-<p>指数・対数関数を用いない形式について．<img src="https://latex.codecogs.com/png.latex?z_0=a+b%5Cmathbb%7Bi%7D,%20%5Chspace%7B3pt%7D%20z_1=c+d%5Cmathbb%7Bi%7D%20%5Cin%20%5Cmathbb%7BC%7D_1"> のなす角を <img src="https://latex.codecogs.com/png.latex?%5Calpha"> とし <img src="https://latex.codecogs.com/png.latex?h%20%5Cin%20%5Cmathbb%7BR%7D"> で補間した <img src="https://latex.codecogs.com/png.latex?z_h%20%5Cin%20%5Cmathbb%7BC%7D_1"> を求める．この時 <img src="https://latex.codecogs.com/png.latex?z_1"> を元に <img src="https://latex.codecogs.com/png.latex?z_0"> に垂直な軸を <img src="https://latex.codecogs.com/png.latex?z%5E%7B'%7D_1"> とすると</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0Az_h%0A=%5Ccos%7B(%5Calpha%20h)%7D%20z_0%20+%20%5Csin%7B(%5Calpha%20h)%7D%20z%5E%7B'%7D_1%0A"></p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<iframe src="https://www.desmos.com/calculator/6mnn9miiyf?embed=">
-</iframe>
-<figcaption>
-Fig. 4. 球面線形補間
-</figcaption>
-</figure>
-</div>
-<p><img src="https://latex.codecogs.com/png.latex?z%5E%7B'%7D_1"> は二次元の場合は90度回転として求められる．</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0Az%5E%7B'%7D_1%0A=-%20b%20+%20a%20%5Cmathbb%7Bi%7D%0A"></p>
-<p>より一般的には</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0Az%5E%7B'%7D_1%0A=%5Cfrac%7Bz_1%20-%20%5Clangle%20z_0,%20z_1%20%5Crangle%20z_0%7D%7B%7Cz_1%20-%20%5Clangle%20z_0,%20z_1%20%5Crangle%20z_0%7C%7D%0A"></p>
-<p>または簡潔に</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0Az%5E%7B'%7D_1%0A=%5Cfrac%7Bz_1%20-%20%5Ccos%7B(%5Calpha)%7D%20z_0%7D%7B%5Csin%7B(%5Calpha)%7D%7D%0A"></p>
-<blockquote class="blockquote">
-<p><img src="https://latex.codecogs.com/png.latex?s=%5Clangle%20z_0,%20z_1%20%5Crangle=%5Ccos%7B(%5Calpha)%7D"> とすると分母は</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%7Cz_1%20-%20%5Clangle%20z_0,%20z_1%20%5Crangle%20z_0%7C%0A&amp;=%7Cz_1%20-%20s%20z_0%7C%5C%5C%0A&amp;=%5Csqrt%7B(c-sa)%5E2%20+%20(d-sb)%5E2%7D%5C%5C%0A&amp;=%5Csqrt%7Bs%5E2%20%7Cz_0%7C%5E2%20-%202s%20%5Clangle%20z_0,z_1%20%5Crangle%20+%20%7Cz_1%7C%5E2%7D%5C%5C%0A&amp;=%5Csqrt%7Bs%5E2%20-%202s%5E2%20+%201%7D%5C%5C%0A&amp;=%5Csqrt%7B1%20-%20s%5E2%7D%5C%5C%0A&amp;=%5Csqrt%7B1%20-%20%5Ccos%5E%7B2%7D%7B(%5Calpha)%7D%7D%5C%5C%0A&amp;=%5Csqrt%7B%5Csin%5E%7B2%7D%7B(%5Calpha)%7D%7D%0A=%5Csin%7B(%5Calpha)%7D%0A%5Cend%7Baligned%7D%0A"></p>
-</blockquote>
-<p><img src="https://latex.codecogs.com/png.latex?z%5E%7B'%7D_1"> を <img src="https://latex.codecogs.com/png.latex?z_h"> に代入すると</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0Az_%7Bh%7D%0A&amp;=%5Ccos(%5Calpha%20h)%20z_0%20+%20%5Csin(%5Calpha%20h)%20z%5E%7B'%7D_1%5C%5C%0A&amp;=%5Ccos(%5Calpha%20h)%20z_0%20+%20%5Csin(%5Calpha%20h)%20%5Cfrac%7Bz_1%20-%20%5Ccos(%5Calpha)%20z_0%7D%7B%5Csin(%5Calpha)%7D%5C%5C%0A&amp;=%5Ccos(%5Calpha%20h)z_%7B0%7D%20+%20%5Cfrac%7B%5Csin(%5Calpha%20h)%7D%7B%5Csin(%5Calpha)%7Dz_%7B1%7D%20-%20%5Cfrac%7B%5Csin(%5Calpha%20h)%5Ccos(%5Calpha)%7D%7B%5Csin(%5Calpha)%7Dz_%7B0%7D%5C%5C%0A&amp;=%5Cfrac%7B%5Csin(%5Calpha)%5Ccos(%5Calpha%20h)%20-%20%5Ccos(%5Calpha)%5Csin(%5Calpha%20h)%7D%7B%5Csin(%5Calpha)%7Dz_%7B0%7D%20+%20%5Cfrac%7B%5Csin(%5Calpha%20h)%7D%7B%5Csin(%5Calpha)%7Dz_%7B1%7D%5C%5C%0A&amp;=%5Cfrac%7B%5Csin(%5Calpha(1%20-%20h))%7D%7B%5Csin(%5Calpha)%7Dz_%7B0%7D%20+%20%5Cfrac%7B%5Csin(%5Calpha%20h)%7D%7B%5Csin(%5Calpha)%7Dz_%7B1%7D%0A%5Cend%7Baligned%7D%0A"></p>
-<p><strong>途中，三角関数の加法定理を利用した．</strong></p>
-<p>このままでは分母に <img src="https://latex.codecogs.com/png.latex?%5Csin%7B(%5Calpha)%7D"> があるため <img src="https://latex.codecogs.com/png.latex?%5Calpha%20%5Cto%200"> で発散するので，<img src="https://latex.codecogs.com/png.latex?1%20-%20%7C%5Clangle%20z_0,%20z_1%20%5Crangle%7C%20%5Cle%20%5Cepsilon"> ならば線形補間に切り替え回避をする．</p>
-</section>
-<section id="スプライン補間の補足" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="スプライン補間の補足"><span class="header-section-number">7</span> スプライン補間の補足</h2>
-<p>未知数 <img src="https://latex.codecogs.com/png.latex?s_%7Bi%7D"> の導出方法．</p>
-<ul>
-<li><p><img src="https://latex.codecogs.com/png.latex?%5Coperatorname%7BSLERP%7D"> の微分</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%5Cfrac%7Bd%7D%7Bdh%7D%20%5Coperatorname%7BSLERP%7D(p,q;h)%0A&amp;=%5Cfrac%7Bd%7D%7Bdh%7D%20p%20%5Ccdot%20(%5Coverline%7Bp%7D%20%5Ccdot%20q)%5E%7Bh%7D%5C%5C%0A&amp;=p%20%5Ccdot%20%5Cfrac%7Bd%7D%7Bdh%7D%20%5Cexp%7B(h%20%5Clog%7B(%5Coverline%7Bp%7D%20%5Ccdot%20q)%7D)%7D%5C%5C%0A&amp;=p%20%5Ccdot%20%5Cexp%7B(h%20%5Clog%7B(%5Coverline%7Bp%7D%20%5Ccdot%20q)%7D)%7D%20%5Ccdot%20%5Clog%7B(%5Coverline%7Bp%7D%20%5Ccdot%20q)%7D%5C%5C%0A&amp;=%5Coperatorname%7BSLERP%7D(p,q;h)%20%5Ccdot%20%5Clog%7B(%5Coverline%7Bp%7D%20%5Ccdot%20q)%7D%0A%5Cend%7Baligned%7D%0A"></p></li>
-<li><p><img src="https://latex.codecogs.com/png.latex?%5Coperatorname%7BSquad%7D(p_%7Bi-1%7D,%20p_%7Bi%7D,%20s_%7Bi-1%7D,%20s_%7Bi%7D,%201)%20=%20%5Coperatorname%7BSquad%7D(p_%7Bi%7D,%20p_%7Bi+1%7D,%20s_%7Bi%7D,%20s_%7Bi+1%7D,%200)"></p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%5Coperatorname%7BSquad%7D(p_%7Bi-1%7D,%20p_%7Bi%7D,%20s_%7Bi-1%7D,%20s_%7Bi%7D;%201)%0A&amp;=%5Coperatorname%7BSLERP%7D(%5Coperatorname%7BSLERP%7D(p_%7Bi-1%7D,%20p_%7Bi%7D;%201),%20%5Coperatorname%7BSLERP%7D(s_%7Bi-1%7D,%20s_%7Bi%7D;%201);%200)%5C%5C%0A&amp;=%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20s_%7Bi%7D;%200)%5C%5C%0A&amp;=p_%7Bi%7D%5C%5C%0A%5C%5C%0A%5Coperatorname%7BSquad%7D(p_%7Bi%7D,%20p_%7Bi+1%7D,%20s_%7Bi%7D,%20s_%7Bi+1%7D;%200)%0A&amp;=%5Coperatorname%7BSLERP%7D(%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%200),%20%5Coperatorname%7BSLERP%7D(s_%7Bi%7D,%20s_%7Bi+1%7D;%200),%200)%5C%5C%0A&amp;=%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20s_%7Bi%7D;%200)%5C%5C%0A&amp;=p_%7Bi%7D%0A%5Cend%7Baligned%7D%0A"></p></li>
-<li><p><img src="https://latex.codecogs.com/png.latex?%5Coperatorname%7BSQUAD%7D"> の微分</p>
-<p><img src="https://latex.codecogs.com/png.latex?g_%7Bi%7D(h)%20=%20%5Coverline%7B%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%20h)%7D%20%5Ccdot%20%5Coperatorname%7BSLERP%7D(s_%7Bi%7D,%20s_%7Bi+1%7D;%20h)"> とすると</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%5Cfrac%7Bd%7D%7Bdh%7D%20%5Coperatorname%7BSquad%7D(p_%7Bi%7D,%20p_%7Bi+1%7D,%20s_%7Bi%7D,%20s_%7Bi+1%7D;%20h)%0A&amp;=%5Cfrac%7Bd%7D%7Bdh%7D%20%5Coperatorname%7BSLERP%7D(%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%20h),%20%5Coperatorname%7BSLERP%7D(s_%7Bi%7D,%20s_%7Bi+1%7D;%20h),%202h(1-h))%5C%5C%0A&amp;=%5Cfrac%7Bd%7D%7Bdh%7D%20%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%20h)%20%5Ccdot%20g_%7Bi%7D(h)%5E%7B2h(1-h)%7D%5C%5C%0A&amp;=%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%20h)%5Cright)%20%5Ccdot%20g_%7Bi%7D(h)%5E%7B2h(1-h)%7D%0A-%20%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%20h)%20%5Ccdot%20%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20g_%7Bi%7D(h)%5E%7B2h(1-h)%7D%5Cright)%5C%5C%0A&amp;=%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%20h)%20%5Ccdot%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%20%5Ccdot%20g_%7Bi%7D(h)%5E%7B2h(1-h)%7D%0A-%20%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%20h)%20%5Ccdot%20%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20g_%7Bi%7D(h)%5E%7B2h(1-h)%7D%5Cright)%0A%5Cend%7Baligned%7D%0A"></p></li>
-<li><p><img src="https://latex.codecogs.com/png.latex?g_%7Bi%7D(h)%5E%7B2h(1-h)%7D"> の微分</p>
-<p><img src="https://latex.codecogs.com/png.latex?g_%7Bi%7D(h)=%5Ccos%7B(%5Ctheta_%7Bg_%7Bi%7D(h)%7D)%7D%20+%20%5Csin%7B(%5Ctheta_%7Bg_%7Bi%7D(h)%7D)%7D%20%5Cmathbb%7Bi%7D,%20%5Chspace%7B5pt%7D%20f(h)=2h(1-h)"> と置いて</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%5Cfrac%7Bd%7D%7Bdh%7D%20g_%7Bi%7D(h)%5E%7B2h(1-h)%7D%0A&amp;=%5Cfrac%7Bd%7D%7Bdh%7D%20%5Cexp%7B(f(h)%20%5Ccdot%20%5Clog%7B(g_%7Bi%7D(h))%7D)%7D%5C%5C%0A&amp;=%5Cfrac%7Bd%7D%7Bdh%7D%20%5Cexp%7B(f(h)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D%20%5Cmathbb%7Bi%7D)%7D%5C%5C%0A&amp;=%5Cfrac%7Bd%7D%7Bdh%7D%20%5Cleft(%5Ccos%7B(f(h)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D)%7D%20+%20%5Csin%7B(f(h)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D)%7D%20%5Cmathbb%7Bi%7D%5Cright)%5C%5C%0A&amp;=-%5Csin%7B(f(h)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D)%7D%20%5Ccdot%20%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20f(h)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D%5Cright)%0A-%20%5Ccos%7B(f(h)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D)%7D%20%5Ccdot%20%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20f(h)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D%5Cright)%20%5Cmathbb%7Bi%7D%5C%5C%0A&amp;=-%5Csin%7B(f(h)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D)%7D%20%5Ccdot%20%5Cleft(%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20f(h)%5Cright)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D%20+%20f(h)%20%5Ccdot%20%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D%5Cright)%5Cright)%0A%5C%5C&amp;%5Chspace%7B11pt%7D%0A-%20%5Ccos%7B(f(h)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D)%7D%20%5Ccdot%20%5Cleft(%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20f(h)%5Cright)%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D%20+%20f(h)%20%5Ccdot%20%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20%5Ctheta_%7Bg_%7Bi%7D(h)%7D%5Cright)%5Cright)%20%5Cmathbb%7Bi%7D%0A%5Cend%7Baligned%7D%0A"></p></li>
-<li><p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bd%7D%7Bdh%7D%20%5Coperatorname%7BSquad%7D(p_%7Bi-1%7D,%20p_%7Bi%7D,%20s_%7Bi-1%7D,%20s_%7Bi%7D,%201)%20=%20%20%5Cfrac%7Bd%7D%7Bdh%7D%20%5Coperatorname%7BSquad%7D(p_%7Bi%7D,%20p_%7Bi+1%7D,%20s_%7Bi%7D,%20s_%7Bi+1%7D,%200)"></p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%5Cfrac%7Bd%7D%7Bdh%7D%20%5Coperatorname%7BSquad%7D(p_%7Bi-1%7D,%20p_%7Bi%7D,%20s_%7Bi-1%7D,%20s_%7Bi%7D,%201)%0A&amp;=%5Coperatorname%7BSLERP%7D(p_%7Bi-1%7D,%20p_%7Bi%7D;%201)%20%5Ccdot%20%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%7D%20%5Ccdot%20p_%7Bi%7D)%7D%0A-%20%5Coperatorname%7BSLERP%7D(p_%7Bi-1%7D,%20p_%7Bi%7D;%201)%20%5Ccdot%20%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20g_%7Bi-1%7D(h)%5E%7B2h(1-h)%7D%5Cright)(1)%5C%5C%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%7D%20%5Ccdot%20p_%7Bi%7D)%7D%0A-%202%20p_%7Bi%7D%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi-1%7D(1)%7D%20%5Cmathbb%7Bi%7D%5C%5C%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Cleft(%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%7D%20%5Ccdot%20p_%7Bi%7D)%7D%0A-%202%20%5Clog(g_%7Bi-1%7D(1))%5Cright)%5C%5C%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Cleft(%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%7D%20%5Ccdot%20p_%7Bi%7D)%7D%0A-%202%20%5Clog(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20s_%7Bi%7D)%5Cright)%5C%5C%0A%5C%5C%0A%5Cfrac%7Bd%7D%7Bdh%7D%20%5Coperatorname%7BSquad%7D(p_%7Bi%7D,%20p_%7Bi+1%7D,%20s_%7Bi%7D,%20s_%7Bi+1%7D,%200)%0A&amp;=%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%200)%20%5Ccdot%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%0A-%20%5Coperatorname%7BSLERP%7D(p_%7Bi%7D,%20p_%7Bi+1%7D;%200)%20%5Ccdot%20%5Cleft(%5Cfrac%7Bd%7D%7Bdh%7D%20g_%7Bi%7D(h)%5E%7B2h(1-h)%7D%5Cright)(0)%5C%5C%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%0A-%202%20p_%7Bi%7D%20%5Ccdot%20%5Ctheta_%7Bg_%7Bi%7D(0)%7D%20%5Cmathbb%7Bi%7D%5C%5C%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Cleft(%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%0A-%202%20%5Clog%7B(g_%7Bi%7D(0))%7D%5Cright)%5C%5C%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Cleft(%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%0A-%202%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20s_%7Bi%7D)%7D%5Cright)%0A%5Cend%7Baligned%7D%0A"></p></li>
-<li><p>上式より</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0Ap_%7Bi%7D%20%5Ccdot%20%5Cleft(%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%7D%20%5Ccdot%20p_%7Bi%7D)%7D%0A-%202%20%5Clog(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20s_%7Bi%7D)%5Cright)%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Cleft(%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%0A-%202%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20s_%7Bi%7D)%7D%5Cright)%5C%5C%0A%5C%5C%0A%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%7D%20%5Ccdot%20p_%7Bi%7D)%7D%0A-%202%20%5Clog(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20s_%7Bi%7D)%0A&amp;=%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%0A-%202%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20s_%7Bi%7D)%7D%5C%5C%0A4%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20s_%7Bi%7D)%7D%0A&amp;=%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%7D%20%5Ccdot%20p_%7Bi%7D)%7D%20-%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%5C%5C%0A%5C%5C%0A%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20s_%7Bi%7D%0A&amp;=%5Cexp%7B%5Cleft(%5Cfrac%7B%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%7D%20%5Ccdot%20p_%7Bi%7D)%7D%20-%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%7D%7B4%7D%5Cright)%7D%5C%5C%0A%5C%5C%0As_%7Bi%7D%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Cexp%7B%5Cleft(%5Cfrac%7B%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%7D%20%5Ccdot%20p_%7Bi%7D)%7D%20-%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%7D%7B4%7D%5Cright)%7D%0A%5Cend%7Baligned%7D%0A"></p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Coverline%7Bp_1%20%5Ccdot%20p_2%7D=%5Coverline%7Bp_1%7D%20%5Ccdot%20%5Coverline%7Bp_2%7D,%20%5Chspace%7B3pt%7D%20%5Clog(%5Coverline%7Bp%7D)=-%5Clog(p),%20%5Chspace%7B3pt%7D%20%5Coverline%7Bp%7D=p%5E%7B-1%7D"> を利用し</p>
-<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0As_%7Bi%7D%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Cexp%7B%5Cleft(%5Cfrac%7B%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%7D%20%5Ccdot%20p_%7Bi%7D)%7D%20-%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%7D%7B4%7D%5Cright)%7D%5C%5C%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Cexp%7B%5Cleft(%5Cfrac%7B%5Clog%7B(%5Coverline%7Bp_%7Bi-1%7D%20%5Ccdot%20%5Coverline%7Bp_%7Bi%7D%7D%7D)%7D%20-%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%7D%7B4%7D%5Cright)%7D%5C%5C%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Cexp%7B%5Cleft(-%20%5Cfrac%7B%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi-1%7D)%7D%20-%20%5Clog%7B(%5Coverline%7Bp_%7Bi%7D%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%7D%7B4%7D%5Cright)%7D%5C%5C%0A&amp;=p_%7Bi%7D%20%5Ccdot%20%5Cexp%7B%5Cleft(-%20%5Cfrac%7B%5Clog%7B(p_%7Bi%7D%5E%7B-1%7D%20%5Ccdot%20p_%7Bi-1%7D)%7D%20-%20%5Clog%7B(p_%7Bi%7D%5E%7B-1%7D%20%5Ccdot%20p_%7Bi+1%7D)%7D%7D%7B4%7D%5Cright)%7D%0A%5Cend%7Baligned%7D%0A"></p>
-<p><strong>四元数 <img src="https://latex.codecogs.com/png.latex?p_%7Bi%7D%20%5Cin%20%7BH%7D_1"> なら <img src="https://latex.codecogs.com/png.latex?%5Coverline%7Bp_1%20%5Cotimes%20p_2%7D=%5Coverline%7Bp_2%7D%20%5Cotimes%20%5Coverline%7Bp_1%7D"></strong></p></li>
-</ul>
-<p>四元数のスプライン補間<sup>4</sup>と同様となる．</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<iframe src="https://www.desmos.com/calculator/kmrffw5ldr?embed=">
-</iframe>
-<figcaption>
-Fig. 5. スプライン補間
-</figcaption>
-</figure>
-</div>
-</section>
-<section id="c-での実装例" class="level2" data-number="8">
-<h2 data-number="8" class="anchored" data-anchor-id="c-での実装例"><span class="header-section-number">8</span> C++ での実装例</h2>
-<p><a href="https://gist.github.com/Hasenpfote/566a04b7a5f9563921dff7fe1c1b5a01">GitHub Gist</a></p>
-</section>
-<section id="参考文献" class="level2" data-number="9">
-<h2 data-number="9" class="anchored" data-anchor-id="参考文献"><span class="header-section-number">9</span> 参考文献</h2>
-<ol type="1">
-<li><a href="https://www.essentialmath.com/GDC2012/GDC2012_JMV_Rotations.pdf">Jim Van Verth 2012 Understanding Rotations</a></li>
-<li><a href="https://web.mit.edu/2.998/www/QuaternionReport1.pdf">Erik B. Dam, Martin Koch, Martin Lillholm 1998 Quaternions, Interpolation and Animation</a></li>
-</ol>
-
-
-</section>
-
-
-<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> トップに戻る</a><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document"><h2 class="anchored quarto-appendix-heading">脚注</h2>
-
-<ol>
-<li id="fn1"><p><a href="https://en.wikipedia.org/wiki/Euler's_formula" class="uri">https://en.wikipedia.org/wiki/Euler's_formula</a>↩︎</p></li>
-<li id="fn2"><p>後述の <img src="https://latex.codecogs.com/png.latex?e%5E%7B%5Cfrac%7B%5Ctheta%7D%7B2%7D%5Cmathbb%7Bi%7D%7D"> の補間での Default 動作↩︎</p></li>
-<li id="fn3"><p>前述の <img src="https://latex.codecogs.com/png.latex?e%5E%7B%5Ctheta%5Cmathbb%7Bi%7D%7D"> の補間での Default 動作↩︎</p></li>
-<li id="fn4"><p>参考文献 [2] を参照．↩︎</p></li>
-</ol>
-</section></div> ]]></description>
-  <category>math</category>
-  <category>complexnumbers</category>
-  <category>cpp</category>
-  <guid>https://hasenpfote.github.io/posts/representation-and-interpolation-of-rotations-in-complex-numbers.html</guid>
-  <pubDate>Tue, 12 Jan 2021 00:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>
